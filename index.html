@@ -1,0 +1,504 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Mir Muhammad Mazhar - Software Engineer & Business Developer. Building web & mobile products, startup MVPs, and scalable digital solutions."
+    />
+    <title>
+      Mir Muhammad Mazhar - Software Engineer &amp; Business Developer
+    </title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@600;700&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <!-- Fixed top 3px GPU scroll hairline -->
+    <div id="scroll-progress" aria-hidden="true"></div>
+
+    <!-- Live WebGL 3-Stage Scroll-Morphing 3D Diorama -->
+    <canvas
+      id="webgl-canvas"
+      aria-label="Scroll-morphing 3D studio scene transitioning from Mobile Dev to Web & AI Dev to Cozy Movie Lounge"
+    ></canvas>
+
+    <!-- Architectural 3D-Tracked Callout Leader Line & Label -->
+    <div id="callout-layer" class="callout-layer" aria-hidden="true">
+      <svg id="callout-svg" class="callout-svg" width="100%" height="100%">
+        <!-- Primary Avatar Leader Line -->
+        <g id="callout-primary-line">
+          <circle id="cp-ring" class="callout-ring" r="9" cx="0" cy="0" />
+          <circle id="cp-dot" class="callout-dot" r="3.8" cx="0" cy="0" />
+          <polyline id="cp-poly" class="callout-polyline" points="0,0 0,0 0,0" />
+        </g>
+      </svg>
+
+      <!-- Primary Callout Label (Tracks Avatar into Open Air) -->
+      <div id="callout-primary-card" class="callout-card">
+        <span id="callout-kicker" class="callout-kicker">01 · MOBILE DEV</span>
+        <strong id="callout-title" class="callout-title">Mobile Application Development</strong>
+        <span id="callout-sub" class="callout-sub">iOS · Android · Launch-Ready MVPs</span>
+      </div>
+    </div>
+
+    <!-- Subtle Interaction Hint -->
+    <div class="canvas-hint" aria-hidden="true">Scroll to morph · Drag to orbit</div>
+
+    <!-- Extraordinary Right-Edge Vertical Architectural Index Rail -->
+    <nav class="chapter-rail" aria-label="Chapter Navigation">
+      <div class="rail-track" aria-hidden="true">
+        <div id="rail-indicator" class="rail-indicator"></div>
+      </div>
+
+      <div class="rail-items">
+        <a
+          href="#hero"
+          class="rail-link is-active"
+          data-scroll-to="#hero"
+          data-chapter-link="0"
+        >
+          <span class="rail-label">Intro</span>
+          <span class="rail-code">00</span>
+          <span class="rail-tick"></span>
+        </a>
+        <a
+          href="#architecture"
+          class="rail-link"
+          data-scroll-to="#architecture"
+          data-chapter-link="1"
+        >
+          <span class="rail-label">Approach</span>
+          <span class="rail-code">01</span>
+          <span class="rail-tick"></span>
+        </a>
+        <a
+          href="#projects"
+          class="rail-link"
+          data-scroll-to="#projects"
+          data-chapter-link="2"
+        >
+          <span class="rail-label">Projects</span>
+          <span class="rail-code">02</span>
+          <span class="rail-tick"></span>
+        </a>
+        <a
+          href="#stack"
+          class="rail-link"
+          data-scroll-to="#stack"
+          data-chapter-link="3"
+        >
+          <span class="rail-label">Stack</span>
+          <span class="rail-code">03</span>
+          <span class="rail-tick"></span>
+        </a>
+        <a
+          href="#contact"
+          class="rail-link"
+          data-scroll-to="#contact"
+          data-chapter-link="4"
+        >
+          <span class="rail-label">Contact</span>
+          <span class="rail-code">04</span>
+          <span class="rail-tick"></span>
+        </a>
+      </div>
+
+      <div class="rail-divider" aria-hidden="true"></div>
+
+      <!-- Icon-only click sound toggle (OFF by default, zero background sound) -->
+      <button
+        id="audio-toggle"
+        class="audio-btn"
+        type="button"
+        aria-pressed="false"
+        aria-label="Toggle UI click sounds"
+        title="UI click sounds: Off"
+      >
+        <svg
+          class="icon-sound-off"
+          width="15"
+          height="15"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          aria-hidden="true"
+        >
+          <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+          <line x1="22" y1="9" x2="16" y2="15"></line>
+          <line x1="16" y1="9" x2="22" y2="15"></line>
+        </svg>
+        <svg
+          class="icon-sound-on"
+          width="15"
+          height="15"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          aria-hidden="true"
+        >
+          <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+          <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+          <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
+        </svg>
+      </button>
+    </nav>
+
+    <!-- Scrollable Narrative Content -->
+    <main id="smooth-content">
+      <!-- CHAPTER 0: HERO (Starts directly with Name — NO top pill!) -->
+      <section
+        id="hero"
+        class="story-section section-hero align-left"
+        data-chapter="0"
+      >
+        <div class="section-inner">
+          <div class="hero-content">
+            <h1 class="hero-title">
+              Mir Muhammad<br />
+              <span class="accent-text">Mazhar</span>
+            </h1>
+
+            <p class="hero-role">Software Engineer &amp; Business Developer</p>
+
+            <p class="hero-subhead">
+              Operating at the intersection of hands-on software engineering and
+              business strategy. I partner with founders, startups, and teams to
+              turn product ideas into launch-ready web &amp; mobile
+              applications, MVPs, and scalable digital systems built for real
+              growth.
+            </p>
+
+            <div class="hero-metrics">
+              <div class="metric-box">
+                <span class="metric-val">100+</span>
+                <span class="metric-lbl">Shipped Projects</span>
+              </div>
+              <div class="metric-box">
+                <span class="metric-val">99.98%</span>
+                <span class="metric-lbl">Learning Uptime</span>
+              </div>
+              <div class="metric-box">
+                <span class="metric-val">100%</span>
+                <span class="metric-lbl">Client Communication</span>
+              </div>
+            </div>
+
+            <div class="cta-row">
+              <a
+                href="#projects"
+                class="btn btn-primary"
+                data-scroll-to="#projects"
+              >
+                <span>View Projects</span>
+                <span class="btn-arrow">→</span>
+              </a>
+              <a
+                href="#contact"
+                class="btn btn-ghost"
+                data-scroll-to="#contact"
+              >
+                <span>Get in Touch</span>
+              </a>
+            </div>
+
+            <div class="scroll-hint">
+              <span class="scroll-line"></span>
+              <span>Scroll to explore further</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- CHAPTER 1: APPROACH (Right Card, 3D Architecture Layers Left) -->
+      <section
+        id="architecture"
+        class="story-section align-right"
+        data-chapter="1"
+      >
+        <div class="section-inner">
+          <article class="dev-card">
+            <div class="card-meta">
+              <span class="chapter-idx">01 · Approach</span>
+              <span class="coords">engineering × business</span>
+            </div>
+            <h2>Technical execution aligned with business growth.</h2>
+            <p class="card-lead">
+              Great software isn't just clean code, it solves a real commercial
+              problem, ships on time, and communicates clearly with every
+              stakeholder from discovery to launch.
+            </p>
+            <div class="spec-grid">
+              <div class="spec-item">
+                <span class="spec-k">Rapid MVP Delivery</span>
+                <p>
+                  Taking startup concepts from wireframes to production web
+                  &amp; mobile apps fast.
+                </p>
+              </div>
+              <div class="spec-item">
+                <span class="spec-k">Business Development</span>
+                <p>
+                  Bridging client discovery, technical scoping, and long-term
+                  partner relationships.
+                </p>
+              </div>
+              <div class="spec-item">
+                <span class="spec-k">Full-Stack Engineering</span>
+                <p>
+                  Modern JavaScript/TypeScript architectures, APIs, and
+                  interactive 3D web experiences.
+                </p>
+              </div>
+              <div class="spec-item">
+                <span class="spec-k">Clear Communication</span>
+                <p>
+                  Transparent roadmaps, proactive updates, and zero translation
+                  loss between business &amp; tech.
+                </p>
+              </div>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- CHAPTER 2: FEATURED PROJECTS (Left Card, 3D Ascending Growth Chart Right) -->
+      <section id="projects" class="story-section align-left" data-chapter="2">
+        <div class="section-inner">
+          <article class="dev-card">
+            <div class="card-meta">
+              <span class="chapter-idx">02 · Selected Work</span>
+              <span class="coords">projects.json</span>
+            </div>
+            <h2>Featured Delivery</h2>
+            <p class="card-lead">
+              Digital products, startup platforms, and automation systems
+              engineered to deliver measurable outcomes. Select a project to
+              highlight it.
+            </p>
+
+            <div class="project-list" id="project-list">
+              <div
+                class="project-item is-active"
+                role="button"
+                tabindex="0"
+                data-project="0"
+              >
+                <div class="project-head">
+                  <a
+                    href="https://podcastbud.com/"
+                    target="_blank"
+                    rel="noreferrer"
+                    class="project-name project-link"
+                  >
+                    PodcastBud <span class="project-ext">↗</span>
+                  </a>
+                  <span class="project-tag">AI · Workflow Automation</span>
+                </div>
+                <p class="project-desc">
+                  AI-powered tool converting podcast episodes into full
+                  marketing bundles (social posts, blogs, emails) with file
+                  upload and social/email integrations.
+                </p>
+                <div class="project-stats">
+                  <span>AI content generation</span>
+                  <span>Social &amp; email integrations</span>
+                  <span>Workflow automation</span>
+                </div>
+              </div>
+
+              <div
+                class="project-item"
+                role="button"
+                tabindex="0"
+                data-project="1"
+              >
+                <div class="project-head">
+                  <a
+                    href="https://bowling-alley-threejs.vercel.app/"
+                    target="_blank"
+                    rel="noreferrer"
+                    class="project-name project-link"
+                  >
+                    POCKET <span class="project-ext">↗</span>
+                  </a>
+                  <span class="project-tag">Three.js · WebGL2 · Interactive</span>
+                </div>
+                <p class="project-desc">
+                  No neon carpet. No sticky rental shoes. Twelve
+                  tournament-oiled maple lanes, calibrated pinsetters, and heavy
+                  pour drinks for players who keep score.
+                </p>
+                <div class="project-stats">
+                  <span>Interactive 3D</span>
+                  <span>Three.js &amp; WebGL2</span>
+                  <span>Live deployment</span>
+                </div>
+              </div>
+
+              <div
+                class="project-item"
+                role="button"
+                tabindex="0"
+                data-project="2"
+              >
+                <div class="project-head">
+                  <a
+                    href="https://moneymapai.com/"
+                    target="_blank"
+                    rel="noreferrer"
+                    class="project-name project-link"
+                  >
+                    MoneymapAI <span class="project-ext">↗</span>
+                  </a>
+                  <span class="project-tag">AI · FinTech · Analytics</span>
+                </div>
+                <p class="project-desc">
+                  Escape the Rat Race with an AI-powered map to financial
+                  freedom—AI analysis of your finances, talk to your data, and
+                  get monthly reports.
+                </p>
+                <div class="project-stats">
+                  <span>AI financial analysis</span>
+                  <span>Talk to your data</span>
+                  <span>Monthly reports</span>
+                </div>
+              </div>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- CHAPTER 3: TECH STACK (Right Card, 3D Modular Lattice Left) -->
+      <section id="stack" class="story-section align-right" data-chapter="3">
+        <div class="section-inner">
+          <article class="dev-card">
+            <div class="card-meta">
+              <span class="chapter-idx">03 · Stack &amp; Capabilities</span>
+              <span class="coords">capabilities.ts</span>
+            </div>
+            <h2>Tools &amp; Expertise</h2>
+            <p class="card-lead">
+              A versatile toolkit combining full-stack engineering, rapid
+              product development, and strategic business growth.
+            </p>
+
+            <div class="stack-groups">
+              <div class="stack-group">
+                <h3>Engineering &amp; Web</h3>
+                <div class="chip-row">
+                  <span class="chip">TypeScript</span>
+                  <span class="chip">JavaScript</span>
+                  <span class="chip">React / Next.js</span>
+                  <span class="chip">Node.js</span>
+                  <span class="chip">Three.js / WebGL</span>
+                  <span class="chip">REST &amp; APIs</span>
+                </div>
+              </div>
+
+              <div class="stack-group">
+                <h3>Product &amp; Rapid Delivery</h3>
+                <div class="chip-row">
+                  <span class="chip">Web &amp; Mobile Apps</span>
+                  <span class="chip">Startup MVPs</span>
+                  <span class="chip">AI Automation</span>
+                  <span class="chip">Low-Code / Bubble</span>
+                  <span class="chip">PostgreSQL / Supabase</span>
+                  <span class="chip">Cloud Deployment</span>
+                </div>
+              </div>
+
+              <div class="stack-group">
+                <h3>Business &amp; Growth</h3>
+                <div class="chip-row">
+                  <span class="chip">Client Discovery</span>
+                  <span class="chip">Technical Scoping</span>
+                  <span class="chip">Product Strategy</span>
+                  <span class="chip">Stakeholder Comm.</span>
+                  <span class="chip">Growth Consulting</span>
+                </div>
+              </div>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- CHAPTER 4: CONTACT (Left Card, 3D Executive Laptop Closing Right) -->
+      <section
+        id="contact"
+        class="story-section section-finale align-left"
+        data-chapter="4"
+      >
+        <div class="section-inner">
+          <article class="dev-card card-finale">
+            <div class="card-meta">
+              <span class="chapter-idx">04 · Contact</span>
+              <span class="coords">hello@mirmazhar.dev</span>
+            </div>
+            <h2>Let's build and grow together.</h2>
+            <p class="card-lead">
+              Whether you need a reliable engineer to ship your next product or
+              a business-minded technical partner to scale your digital roadmap,
+              reach out to
+              <strong>Mir Muhammad Mazhar</strong>.
+            </p>
+
+            <div class="uplink-actions">
+              <button id="copy-email-btn" class="btn btn-primary" type="button">
+                <span id="copy-email-label">Copy hello@mirmazhar.dev</span>
+                <span class="btn-arrow">⌘</span>
+              </button>
+              <a
+                href="https://www.linkedin.com/in/mir-muhammad-mazhar-77a699239/"
+                target="_blank"
+                rel="noreferrer"
+                class="btn btn-ghost"
+              >
+                <span>Connect on LinkedIn ↗</span>
+              </a>
+            </div>
+
+            <div class="social-row">
+              <a
+                href="https://www.linkedin.com/in/mir-muhammad-mazhar-77a699239/"
+                target="_blank"
+                rel="noreferrer"
+                class="social-link"
+              >
+                <span>LinkedIn</span><span class="arrow">↗</span>
+              </a>
+              <a
+                href="https://github.com"
+                target="_blank"
+                rel="noreferrer"
+                class="social-link"
+              >
+                <span>GitHub</span><span class="arrow">↗</span>
+              </a>
+              <a href="#hero" class="social-link" data-scroll-to="#hero">
+                <span>Back to Top</span><span class="arrow">↑</span>
+              </a>
+            </div>
+
+            <footer class="card-footer">
+              <span>© 2026 Mir Muhammad Mazhar</span>
+              <span id="hud-fps">60 FPS · WebGL2</span>
+            </footer>
+          </article>
+        </div>
+      </section>
+    </main>
+
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

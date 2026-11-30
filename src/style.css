@@ -1,0 +1,872 @@
+/* ==========================================================================
+   MIR MUHAMMAD MAZHAR — BRIGHT ARCHITECTURAL STUDIO PORTFOLIO
+   LOCKED COOLORS PALETTE:
+   - #FFFFFF  Pure Crisp White (luminous studio canvas & gallery surfaces)
+   - #E5E5E5  Platinum Mist (studio depth, architectural inset tiles, hairlines)
+   - #14213D  Oxford Navy (editorial typography, sculpted dark accents, CTAs)
+   - #000000  Pure Obsidian Ink (high-contrast display headings)
+   - #FCA311  Sovereign Amber Gold (precision focal highlights & active indicator)
+
+   STRICT COMPOSITOR RULES:
+   - ZERO backdrop-filter over the live WebGL canvas
+   - ZERO background-attachment: fixed on body (gradient on GPU-promoted body::before)
+   - GPU-promoted #webgl-canvas & #scroll-progress (scaleX only)
+   ========================================================================== */
+
+:root {
+  --font-display: 'Space Grotesk', system-ui, sans-serif;
+  --font-body: 'Inter', system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+
+  --black: #000000;
+  --navy: #14213d;
+  --amber: #fca311;
+  --platinum: #e5e5e5;
+  --white: #ffffff;
+
+  --surface: rgba(255, 255, 255, 0.94);
+  --surface-tint: rgba(244, 245, 247, 0.96);
+  --border: rgba(20, 33, 61, 0.13);
+  --border-strong: rgba(252, 163, 17, 0.65);
+  --text-muted: rgba(20, 33, 61, 0.72);
+  --text-dim: rgba(20, 33, 61, 0.48);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  background-color: #f6f6f6;
+  color: var(--navy);
+  font-family: var(--font-body);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+}
+
+body {
+  position: relative;
+  min-height: 100vh;
+  background: transparent;
+  color: var(--navy);
+  overflow-x: hidden;
+}
+
+/* GPU-promoted bright sunlit architectural studio backdrop (NEVER background-attachment: fixed) */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  transform: translateZ(0);
+  background:
+    radial-gradient(circle at 74% 38%, rgba(252, 163, 17, 0.12), transparent 44%),
+    radial-gradient(circle at 22% 78%, rgba(20, 33, 61, 0.06), transparent 48%),
+    linear-gradient(155deg, #ffffff 0%, #f4f4f4 48%, #e5e5e5 100%);
+}
+
+/* Subtle architectural drafting hairline grid */
+body::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  transform: translateZ(0);
+  opacity: 0.45;
+  background-image:
+    linear-gradient(rgba(20, 33, 61, 0.035) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(20, 33, 61, 0.035) 1px, transparent 1px);
+  background-size: 72px 72px;
+}
+
+/* Fixed GPU-promoted Interactive WebGL Canvas */
+#webgl-canvas {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 1;
+  display: block;
+  pointer-events: auto;
+  cursor: grab;
+  touch-action: pan-y;
+  transform: translateZ(0);
+}
+
+#webgl-canvas.is-dragging {
+  cursor: grabbing;
+}
+
+.canvas-hint {
+  position: fixed;
+  right: 26px;
+  bottom: 20px;
+  z-index: 40;
+  pointer-events: none;
+  font-family: var(--font-mono);
+  font-size: 0.67rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--text-dim);
+}
+
+/* ==========================================================================
+   ARCHITECTURAL 3D CALLOUT LEADER LINES & LABELS (NO backdrop-filter!)
+   Sits above #webgl-canvas (z=1) and cleanly below story cards (z=10)
+   ========================================================================== */
+.callout-layer {
+  position: fixed;
+  inset: 0;
+  z-index: 5;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.callout-svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.callout-ring {
+  fill: none;
+  stroke: var(--amber);
+  stroke-width: 1.5;
+  opacity: 0.55;
+}
+
+.callout-dot {
+  fill: var(--amber);
+  stroke: var(--white);
+  stroke-width: 1.5;
+}
+
+.callout-polyline {
+  fill: none;
+  stroke: var(--amber);
+  stroke-width: 1.75;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.callout-card {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 264px;
+  padding: 10px 14px 11px;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.95);
+  border: 1px solid rgba(20, 33, 61, 0.16);
+  border-left: 3px solid var(--amber);
+  box-shadow: 0 12px 30px rgba(20, 33, 61, 0.12);
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  will-change: transform, opacity;
+}
+
+.callout-kicker {
+  font-family: var(--font-mono);
+  font-size: 0.64rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: var(--amber);
+  text-transform: uppercase;
+}
+
+.callout-title {
+  font-family: var(--font-display);
+  font-size: 0.96rem;
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  color: var(--black);
+}
+
+.callout-sub {
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  color: var(--text-muted);
+  margin-top: 2px;
+}
+
+@media (max-width: 899px) {
+  .callout-card {
+    width: 218px;
+    padding: 8px 11px;
+  }
+
+  .callout-title {
+    font-size: 0.84rem;
+  }
+}
+
+/* Top Scroll Progress Hairline — animated purely via transform: scaleX(...) */
+#scroll-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 3px;
+  z-index: 60;
+  background: var(--amber);
+  transform-origin: left center;
+  transform: scaleX(0);
+  will-change: transform;
+  pointer-events: none;
+}
+
+/* ==========================================================================
+   UNUSUAL NAVIGATION: Right-Edge Vertical Architectural Index Rail
+   ========================================================================== */
+.chapter-rail {
+  position: fixed;
+  right: 22px;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 50;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 14px;
+  padding: 14px 10px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.94);
+  border: 1px solid var(--border);
+  box-shadow: 0 14px 36px rgba(20, 33, 61, 0.1);
+}
+
+.rail-track {
+  position: absolute;
+  right: 14px;
+  top: 22px;
+  bottom: 70px;
+  width: 2px;
+  background: rgba(20, 33, 61, 0.1);
+  border-radius: 2px;
+  pointer-events: none;
+}
+
+.rail-indicator {
+  width: 100%;
+  height: 22%;
+  background: var(--amber);
+  border-radius: 2px;
+  transform-origin: top center;
+  transform: translateY(0%);
+  will-change: transform;
+}
+
+.rail-items {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 16px;
+  position: relative;
+  z-index: 1;
+}
+
+.rail-link {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  text-decoration: none;
+  color: var(--text-dim);
+  padding: 2px 2px;
+  transition: color 0.18s ease;
+}
+
+.rail-label {
+  position: absolute;
+  right: calc(100% + 14px);
+  padding: 5px 10px;
+  border-radius: 6px;
+  background: var(--navy);
+  color: var(--white);
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  font-weight: 500;
+  white-space: nowrap;
+  opacity: 0;
+  transform: translateX(6px);
+  pointer-events: none;
+  transition: opacity 0.18s ease, transform 0.18s ease;
+}
+
+.rail-link:hover .rail-label,
+.rail-link:focus-visible .rail-label {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+.rail-code {
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+}
+
+.rail-tick {
+  width: 8px;
+  height: 2px;
+  background: rgba(20, 33, 61, 0.28);
+  border-radius: 2px;
+  transition: width 0.2s ease, background 0.2s ease;
+}
+
+.rail-link:hover {
+  color: var(--black);
+}
+
+.rail-link.is-active {
+  color: var(--black);
+}
+
+.rail-link.is-active .rail-tick {
+  width: 14px;
+  background: var(--amber);
+}
+
+.rail-divider {
+  width: 20px;
+  height: 1px;
+  background: var(--border);
+  align-self: center;
+}
+
+/* Icon-only Audio Toggle docked cleanly inside the vertical rail (OFF by default) */
+.audio-btn {
+  width: 30px;
+  height: 30px;
+  align-self: center;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  border: 1px solid var(--border);
+  background: var(--surface-tint);
+  color: var(--text-dim);
+  cursor: pointer;
+  transition: border-color 0.18s ease, color 0.18s ease, background 0.18s ease;
+}
+
+.audio-btn:hover {
+  border-color: var(--navy);
+  color: var(--black);
+}
+
+.audio-btn .icon-sound-on {
+  display: none;
+}
+
+.audio-btn .icon-sound-off {
+  display: block;
+}
+
+.audio-btn.is-on {
+  background: var(--navy);
+  border-color: var(--navy);
+  color: var(--amber);
+}
+
+.audio-btn.is-on .icon-sound-on {
+  display: block;
+}
+
+.audio-btn.is-on .icon-sound-off {
+  display: none;
+}
+
+/* ==========================================================================
+   MAIN SCROLLABLE NARRATIVE LAYERING
+   ========================================================================== */
+#smooth-content {
+  position: relative;
+  z-index: 10;
+  pointer-events: none;
+}
+
+.story-section {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  padding: 35px 96px 84px 36px;
+}
+
+.section-inner {
+  width: 100%;
+  max-width: 1280px;
+  margin: 0 auto;
+  display: flex;
+}
+
+.story-section.align-left .section-inner {
+  justify-content: flex-start;
+}
+
+.story-section.align-right .section-inner {
+  justify-content: flex-end;
+}
+
+/* ==========================================================================
+   HERO SECTION (Crisp White Gallery Card, Bright 3D Studio Right)
+   ========================================================================== */
+.hero-content {
+  pointer-events: auto;
+  width: 100%;
+  max-width: 525px;
+  padding: 36px;
+  border-radius: 16px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  box-shadow: 0 24px 60px rgba(20, 33, 61, 0.1);
+  position: relative;
+}
+
+.hero-content::before,
+.dev-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 32px;
+  right: 32px;
+  height: 3px;
+  background: var(--amber);
+  border-radius: 0 0 3px 3px;
+}
+
+.hero-title {
+  font-family: var(--font-display);
+  font-size: clamp(2.25rem, 3.6vw, 3.15rem);
+  font-weight: 700;
+  line-height: 1.04;
+  letter-spacing: -0.035em;
+  color: var(--black);
+  margin-bottom: 12px;
+}
+
+.hero-role {
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--navy);
+  letter-spacing: 0.01em;
+  margin-bottom: 16px;
+}
+
+.accent-text {
+  color: var(--navy);
+  border-bottom: 4px solid var(--amber);
+  display: inline-block;
+  line-height: 1.02;
+}
+
+.hero-subhead {
+  font-size: 0.98rem;
+  line-height: 1.66;
+  color: var(--text-muted);
+  margin-bottom: 24px;
+}
+
+.hero-metrics {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+  margin-bottom: 26px;
+}
+
+.metric-box {
+  padding: 13px 14px;
+  border-radius: 10px;
+  background: var(--surface-tint);
+  border: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.metric-val {
+  font-family: var(--font-mono);
+  font-size: 1.08rem;
+  font-weight: 600;
+  color: var(--black);
+}
+
+.metric-lbl {
+  font-size: 0.72rem;
+  color: var(--text-muted);
+}
+
+.cta-row,
+.uplink-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 20px;
+  border-radius: 9px;
+  font-family: var(--font-body);
+  font-size: 0.86rem;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+  border: 1px solid transparent;
+  transition: transform 0.15s ease, border-color 0.18s ease, background 0.18s ease, color 0.18s ease;
+}
+
+.btn:hover {
+  transform: translateY(-1px);
+}
+
+.btn-primary {
+  background: var(--navy);
+  color: var(--white);
+}
+
+.btn-primary:hover {
+  background: var(--black);
+}
+
+.btn-primary .btn-arrow {
+  color: var(--amber);
+}
+
+.btn-ghost {
+  background: var(--white);
+  border-color: var(--border);
+  color: var(--navy);
+}
+
+.btn-ghost:hover {
+  border-color: var(--navy);
+}
+
+.scroll-hint {
+  margin-top: 24px;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--text-dim);
+}
+
+.scroll-line {
+  width: 24px;
+  height: 2px;
+  background: var(--amber);
+}
+
+/* ==========================================================================
+   EDITORIAL STUDIO STORY CARDS (Crisp White, NO backdrop-filter)
+   ========================================================================== */
+.dev-card {
+  pointer-events: auto;
+  width: 100%;
+  max-width: 515px;
+  padding: 30px 32px;
+  border-radius: 16px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  box-shadow: 0 24px 60px rgba(20, 33, 61, 0.1);
+  position: relative;
+}
+
+.card-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  margin-bottom: 12px;
+}
+
+.chapter-idx {
+  color: var(--navy);
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: 4px;
+  background: rgba(252, 163, 17, 0.22);
+}
+
+.coords {
+  color: var(--text-dim);
+}
+
+.dev-card h2 {
+  font-family: var(--font-display);
+  font-size: clamp(1.58rem, 2.5vw, 2.08rem);
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: -0.028em;
+  color: var(--black);
+  margin-bottom: 12px;
+}
+
+.card-lead {
+  font-size: 0.94rem;
+  line-height: 1.64;
+  color: var(--text-muted);
+  margin-bottom: 22px;
+}
+
+.card-lead strong {
+  color: var(--black);
+}
+
+/* Chapter 1: Engineering Spec Grid */
+.spec-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px;
+}
+
+.spec-item {
+  padding: 14px 15px;
+  border-radius: 10px;
+  background: var(--surface-tint);
+  border: 1px solid var(--border);
+}
+
+.spec-k {
+  display: block;
+  font-family: var(--font-display);
+  font-size: 0.87rem;
+  font-weight: 700;
+  color: var(--black);
+  margin-bottom: 5px;
+}
+
+.spec-item p {
+  font-size: 0.82rem;
+  line-height: 1.5;
+  color: var(--text-muted);
+}
+
+/* Chapter 2: Interactive Projects List */
+.project-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.project-item {
+  width: 100%;
+  text-align: left;
+  padding: 15px 16px;
+  border-radius: 10px;
+  background: var(--surface-tint);
+  border: 1px solid var(--border);
+  color: var(--navy);
+  cursor: pointer;
+  transition: border-color 0.18s ease, transform 0.15s ease, background 0.18s ease;
+}
+
+.project-item:hover {
+  border-color: rgba(20, 33, 61, 0.35);
+  transform: translateX(2px);
+}
+
+.project-item.is-active {
+  background: var(--white);
+  border-color: var(--navy);
+  box-shadow: inset 3px 0 0 var(--amber);
+}
+
+.project-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 5px;
+}
+
+.project-name {
+  font-family: var(--font-display);
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--black);
+}
+
+.project-link {
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  transition: color 0.16s ease;
+}
+
+.project-link:hover {
+  color: var(--navy);
+}
+
+.project-ext {
+  color: var(--amber);
+  font-size: 0.85em;
+}
+
+.project-tag {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  font-weight: 600;
+  color: var(--navy);
+}
+
+.project-desc {
+  font-size: 0.84rem;
+  line-height: 1.52;
+  color: var(--text-muted);
+  margin-bottom: 9px;
+}
+
+.project-stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+
+.project-stats span {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  padding: 3px 8px;
+  border-radius: 5px;
+  background: rgba(20, 33, 61, 0.06);
+  border: 1px solid rgba(20, 33, 61, 0.1);
+  color: var(--navy);
+}
+
+/* Chapter 3: Tech Stack Chips */
+.stack-groups {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.stack-group h3 {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: var(--navy);
+  margin-bottom: 8px;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.chip-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+
+.chip {
+  padding: 6px 11px;
+  border-radius: 6px;
+  background: var(--surface-tint);
+  border: 1px solid var(--border);
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 500;
+  color: var(--black);
+}
+
+/* Chapter 4: Contact */
+.social-row {
+  margin-top: 22px;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+}
+
+.social-link {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 11px 14px;
+  border-radius: 9px;
+  background: var(--surface-tint);
+  border: 1px solid var(--border);
+  color: var(--black);
+  text-decoration: none;
+  font-size: 0.83rem;
+  font-weight: 600;
+  transition: border-color 0.18s ease, background 0.18s ease, color 0.18s ease;
+}
+
+.social-link:hover {
+  background: var(--navy);
+  border-color: var(--navy);
+  color: var(--white);
+}
+
+.social-link:hover .arrow {
+  color: var(--amber);
+}
+
+.card-footer {
+  margin-top: 24px;
+  padding-top: 16px;
+  border-top: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  color: var(--text-dim);
+}
+
+/* ==========================================================================
+   RESPONSIVE BREAKPOINTS
+   ========================================================================== */
+@media (max-width: 899px) {
+  .story-section {
+    padding: 35px 18px 80px;
+    align-items: flex-end;
+  }
+
+  .story-section.align-left .section-inner,
+  .story-section.align-right .section-inner {
+    justify-content: center;
+  }
+
+  .chapter-rail {
+    right: 10px;
+    padding: 10px 7px;
+  }
+
+  .hero-content,
+  .dev-card {
+    max-width: 540px;
+    padding: 24px;
+  }
+
+  .spec-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .social-row {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 600px) {
+  .hero-metrics {
+    grid-template-columns: 1fr;
+  }
+}
