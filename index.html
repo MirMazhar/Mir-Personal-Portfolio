@@ -34,20 +34,30 @@
         <g id="callout-primary-line">
           <circle id="cp-ring" class="callout-ring" r="9" cx="0" cy="0" />
           <circle id="cp-dot" class="callout-dot" r="3.8" cx="0" cy="0" />
-          <polyline id="cp-poly" class="callout-polyline" points="0,0 0,0 0,0" />
+          <polyline
+            id="cp-poly"
+            class="callout-polyline"
+            points="0,0 0,0 0,0"
+          />
         </g>
       </svg>
 
       <!-- Primary Callout Label (Tracks Avatar into Open Air) -->
       <div id="callout-primary-card" class="callout-card">
         <span id="callout-kicker" class="callout-kicker">01 · MOBILE DEV</span>
-        <strong id="callout-title" class="callout-title">Mobile Application Development</strong>
-        <span id="callout-sub" class="callout-sub">iOS · Android · Launch-Ready MVPs</span>
+        <strong id="callout-title" class="callout-title"
+          >Mobile Application Development</strong
+        >
+        <span id="callout-sub" class="callout-sub"
+          >iOS · Android · Launch-Ready MVPs</span
+        >
       </div>
     </div>
 
     <!-- Subtle Interaction Hint -->
-    <div class="canvas-hint" aria-hidden="true">Scroll to morph · Drag to orbit</div>
+    <div class="canvas-hint" aria-hidden="true">
+      Scroll to morph · Drag to orbit
+    </div>
 
     <!-- Extraordinary Right-Edge Vertical Architectural Index Rail -->
     <nav class="chapter-rail" aria-label="Chapter Navigation">
@@ -277,8 +287,8 @@
         <div class="section-inner">
           <article class="dev-card">
             <div class="card-meta">
-              <span class="chapter-idx">02 · Selected Work</span>
-              <span class="coords">projects.json</span>
+              <span class="chapter-idx">02 · Production Work</span>
+              <!-- <span class="coords">projects.json</span> -->
             </div>
             <h2>Featured Delivery</h2>
             <p class="card-lead">
@@ -332,7 +342,9 @@
                   >
                     POCKET <span class="project-ext">↗</span>
                   </a>
-                  <span class="project-tag">Three.js · WebGL2 · Interactive</span>
+                  <span class="project-tag"
+                    >Three.js · WebGL2 · Interactive</span
+                  >
                 </div>
                 <p class="project-desc">
                   No neon carpet. No sticky rental shoes. Twelve
@@ -433,7 +445,7 @@
         </div>
       </section>
 
-      <!-- CHAPTER 4: CONTACT (Left Card, 3D Executive Laptop Closing Right) -->
+      <!-- CHAPTER 4: CONTACT -->
       <section
         id="contact"
         class="story-section section-finale align-left"
@@ -443,56 +455,70 @@
           <article class="dev-card card-finale">
             <div class="card-meta">
               <span class="chapter-idx">04 · Contact</span>
-              <span class="coords">hello@mirmazhar.dev</span>
+              <span class="coords">Direct Channels</span>
             </div>
             <h2>Let's build and grow together.</h2>
             <p class="card-lead">
               Whether you need a reliable engineer to ship your next product or
               a business-minded technical partner to scale your digital roadmap,
-              reach out to
-              <strong>Mir Muhammad Mazhar</strong>.
+              reach out directly to <strong>Mir Muhammad Mazhar</strong>.
             </p>
 
-            <div class="uplink-actions">
-              <button id="copy-email-btn" class="btn btn-primary" type="button">
-                <span id="copy-email-label">Copy hello@mirmazhar.dev</span>
-                <span class="btn-arrow">⌘</span>
-              </button>
-              <a
-                href="https://www.linkedin.com/in/mir-muhammad-mazhar-77a699239/"
-                target="_blank"
-                rel="noreferrer"
-                class="btn btn-ghost"
-              >
-                <span>Connect on LinkedIn ↗</span>
-              </a>
-            </div>
+            <div class="contact-channels">
+              <div class="channel-card channel-email">
+                <div class="channel-info">
+                  <span class="channel-label">Email</span>
+                  <a
+                    href="mailto:mir.mazhar623@gmail.com"
+                    class="channel-value"
+                  >
+                    mir.mazhar623@gmail.com
+                  </a>
+                </div>
+                <div class="channel-actions">
+                  <button
+                    id="copy-email-btn"
+                    class="btn btn-primary btn-sm"
+                    type="button"
+                  >
+                    <span id="copy-email-label">Copy</span>
+                  </button>
+                  <a
+                    href="mailto:mir.mazhar623@gmail.com"
+                    class="btn btn-ghost btn-sm"
+                    aria-label="Send email to mir.mazhar623@gmail.com"
+                  >
+                    <span>Mail</span>
+                    <span class="btn-arrow">↗</span>
+                  </a>
+                </div>
+              </div>
 
-            <div class="social-row">
               <a
-                href="https://www.linkedin.com/in/mir-muhammad-mazhar-77a699239/"
+                href="https://www.linkedin.com/in/mir-muhammad-mazhar/"
                 target="_blank"
                 rel="noreferrer"
-                class="social-link"
+                class="channel-card channel-link"
               >
-                <span>LinkedIn</span><span class="arrow">↗</span>
-              </a>
-              <a
-                href="https://github.com"
-                target="_blank"
-                rel="noreferrer"
-                class="social-link"
-              >
-                <span>GitHub</span><span class="arrow">↗</span>
-              </a>
-              <a href="#hero" class="social-link" data-scroll-to="#hero">
-                <span>Back to Top</span><span class="arrow">↑</span>
+                <div class="channel-info">
+                  <span class="channel-label">LinkedIn</span>
+                  <span class="channel-value">in/mir-muhammad-mazhar</span>
+                </div>
+                <span class="channel-cta">
+                  <span>Connect</span>
+                  <span class="arrow">↗</span>
+                </span>
               </a>
             </div>
 
             <footer class="card-footer">
               <span>© 2026 Mir Muhammad Mazhar</span>
-              <span id="hud-fps">60 FPS · WebGL2</span>
+              <div class="footer-right">
+                <span id="hud-fps">60 FPS · WebGL2</span>
+                <a href="#hero" class="back-top-link" data-scroll-to="#hero">
+                  Top ↑
+                </a>
+              </div>
             </footer>
           </article>
         </div>

@@ -785,37 +785,104 @@ body::after {
   color: var(--black);
 }
 
-/* Chapter 4: Contact */
-.social-row {
-  margin-top: 22px;
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 10px;
+/* Chapter 4: Direct Contact Channels */
+.contact-channels {
+  display: flex;
+  flex-direction: column;
+  gap: 11px;
 }
 
-.social-link {
+.channel-card {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 11px 14px;
-  border-radius: 9px;
+  gap: 12px;
+  padding: 15px 16px;
+  border-radius: 11px;
   background: var(--surface-tint);
   border: 1px solid var(--border);
-  color: var(--black);
   text-decoration: none;
-  font-size: 0.83rem;
-  font-weight: 600;
-  transition: border-color 0.18s ease, background 0.18s ease, color 0.18s ease;
+  color: var(--black);
+  transition: border-color 0.18s ease, background 0.18s ease, transform 0.15s ease;
 }
 
-.social-link:hover {
+.channel-email {
+  border-left: 3px solid var(--amber);
+}
+
+.channel-link:hover {
   background: var(--navy);
   border-color: var(--navy);
   color: var(--white);
+  transform: translateY(-1px);
 }
 
-.social-link:hover .arrow {
-  color: var(--amber);
+.channel-info {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+}
+
+.channel-label {
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-dim);
+}
+
+.channel-link:hover .channel-label {
+  color: rgba(255, 255, 255, 0.68);
+}
+
+.channel-value {
+  font-family: var(--font-display);
+  font-size: 0.96rem;
+  font-weight: 700;
+  color: var(--black);
+  text-decoration: none;
+  overflow-wrap: anywhere;
+}
+
+.channel-link:hover .channel-value {
+  color: var(--white);
+}
+
+.channel-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  flex-shrink: 0;
+}
+
+.btn-sm {
+  padding: 8px 13px;
+  font-size: 0.78rem;
+  border-radius: 7px;
+}
+
+.channel-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 12px;
+  border-radius: 7px;
+  background: var(--white);
+  border: 1px solid var(--border);
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  font-weight: 600;
+  color: var(--navy);
+  flex-shrink: 0;
+  transition: background 0.18s ease, border-color 0.18s ease, color 0.18s ease;
+}
+
+.channel-link:hover .channel-cta {
+  background: var(--amber);
+  border-color: var(--amber);
+  color: var(--black);
 }
 
 .card-footer {
@@ -829,6 +896,23 @@ body::after {
   font-family: var(--font-mono);
   font-size: 0.68rem;
   color: var(--text-dim);
+}
+
+.footer-right {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.back-top-link {
+  color: var(--navy);
+  text-decoration: none;
+  font-weight: 600;
+  transition: color 0.16s ease;
+}
+
+.back-top-link:hover {
+  color: var(--amber);
 }
 
 /* ==========================================================================
@@ -860,8 +944,9 @@ body::after {
     grid-template-columns: 1fr;
   }
 
-  .social-row {
-    grid-template-columns: 1fr;
+  .channel-card {
+    flex-direction: column;
+    align-items: flex-start;
   }
 }
 

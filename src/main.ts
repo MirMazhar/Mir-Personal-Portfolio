@@ -142,13 +142,13 @@ function initApp(): void {
   const copyLabel = document.getElementById('copy-email-label');
   if (copyBtn && copyLabel) {
     copyBtn.addEventListener('click', () => {
-      const email = 'hello@mirmazhar.dev';
+      const email = 'mir.mazhar623@gmail.com';
       navigator.clipboard?.writeText(email).catch(() => {});
       sound.playSoftConfirm();
       scene3D.triggerPulse(0.85);
-      copyLabel.textContent = 'Copied to clipboard ✓';
+      copyLabel.textContent = 'Copied ✓';
       window.setTimeout(() => {
-        copyLabel.textContent = 'Copy hello@mirmazhar.dev';
+        copyLabel.textContent = 'Copy';
       }, 2200);
     });
   }
