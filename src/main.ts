@@ -58,7 +58,6 @@ function initApp(): void {
   const railLinks = Array.from(
     document.querySelectorAll<HTMLAnchorElement>('[data-chapter-link]')
   );
-  const hudFps = document.getElementById('hud-fps');
   const audioToggleBtn = document.getElementById('audio-toggle');
 
   // Architectural 3D Callout Overlay Elements (Zero-Thrash Dirty-Checked!)
@@ -95,9 +94,6 @@ function initApp(): void {
   let lastCalloutStage = -1;
   let lastCalloutOpacity = -1;
   let lastCpKey = '';
-  let fpsAccumTime = 0;
-  let fpsFrames = 0;
-  let lastFpsText = '';
 
   // 4. Icon-Only Audio Toggle Control (OFF by default)
   if (audioToggleBtn) {
@@ -328,21 +324,6 @@ function initApp(): void {
       for (const link of railLinks) {
         link.classList.toggle('is-active', Number(link.dataset.chapterLink) === chapterIdx);
       }
-    }
-
-    // Update FPS + Draw Call readout once per second
-    fpsFrames++;
-    fpsAccumTime += dt;
-    if (fpsAccumTime >= 1.0) {
-      const fps = Math.round(fpsFrames / fpsAccumTime);
-      const calls = scene3D.getDrawCalls();
-      const fpsText = `${fps} FPS · ${calls} draw calls`;
-      if (hudFps && fpsText !== lastFpsText) {
-        lastFpsText = fpsText;
-        hudFps.textContent = fpsText;
-      }
-      fpsFrames = 0;
-      fpsAccumTime = 0;
     }
   });
 }
